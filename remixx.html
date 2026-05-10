@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://tailwindcss.com"></script>
+<link href="https://unpkg.com" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comeback Culture — Client Reset Intake</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --black: #0D0D0D;
+    --dark: #141414;
+    --card: #1A1A1A;
+    --border: #2A2A2A;
+    --text: #E8E4DC;
+    --muted: #888;
+    --accent: #C9A84C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .sankofa { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--text); }
+  .hero p { color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  .brand-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--dark);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 14px 12px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  .section {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    animation: fadeUp 0.3s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+  .section-intro { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 32px; border-left: 2px solid var(--gold); padding-left: 14px; }
+
+  .field-group { margin-bottom: 24px; }
+  .field-group label { display: block; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text); margin-bottom: 8px; }
+  .field-group label span { color: var(--gold); margin-left: 2px; }
+  .field-group .hint { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+
+  input[type="text"], input[type="email"], input[type="number"], textarea, select {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  select option { background: var(--card); }
+
+  .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radio-group label, .check-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 300;
+    transition: all 0.15s;
+    margin: 0;
+  }
+  .radio-group label:hover, .check-group label:hover { border-color: var(--gold); color: var(--gold); }
+  .radio-group input, .check-group input { accent-color: var(--gold); }
+
+  .scale-row { display: flex; gap: 6px; }
+  .scale-row label {
+    flex: 1;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 300;
+    transition: all 0.15s;
+    margin: 0;
+  }
+  .scale-row label:hover { border-color: var(--gold); color: var(--gold); }
+  .scale-row input { display: none; }
+  .scale-row label:has(input:checked) { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold); }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 32px 0 28px; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 16px; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .card-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { font-size: 0.85rem; padding: 5px 0; border-bottom: 1px solid var(--border); line-height: 1.5; display: flex; gap: 8px; }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .note-box {
+    background: rgba(201,168,76,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin: 16px 0;
+  }
+
+  .soma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .soma-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .soma-card:hover, .soma-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .soma-card .soma-icon { font-size: 2rem; margin-bottom: 8px; }
+  .soma-card .soma-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); margin-bottom: 4px; }
+  .soma-card .soma-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+  .soma-detail { display: none; background: var(--card); border: 1px solid var(--gold); border-radius: 6px; padding: 20px; margin-top: 4px; animation: fadeUp 0.2s ease; }
+  .soma-detail.visible { display: block; }
+  .soma-detail h4 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 10px; font-size: 1.1rem; }
+  .soma-detail p { font-size: 0.83rem; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+  .soma-detail .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .soma-detail .tag { background: rgba(201,168,76,0.12); color: var(--gold); border-radius: 3px; font-size: 0.72rem; padding: 3px 10px; letter-spacing: 0.05em; }
+
+  .score-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin: 12px 0; }
+  .score-table th { text-align: left; padding: 8px 10px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .score-table td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  .score-table tr:last-child td { border-bottom: none; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); }
+
+  @media print {
+    .tabs, .hero { display: block !important; }
+    .section { display: block !important; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="sankofa">𓅓</span>
+  <div class="brand-tag">Comeback Culture</div>
+  <h1>4-Week Reset <em>Intake</em></h1>
+  <p>Your comeback starts with knowing where you are. Fill this out honestly — there are no wrong answers, only real ones.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('intake')">📋 Intake</button>
+  <button class="tab-btn" onclick="showTab('movement')">🏃 Movement</button>
+  <button class="tab-btn" onclick="showTab('somatotype')">🧬 Body Type</button>
+  <button class="tab-btn" onclick="showTab('wellness')">🌿 Wellness</button>
+</div>
+
+<!-- ========== INTAKE FORM ========== -->
+<div class="section active" id="intake">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Client Intake Form</div>
+  <div class="section-intro">This form helps your coach understand your full picture — physical, mental, and lifestyle. Everything shared stays between you and your coach.</div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Personal Info</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Full Name <span>*</span></label>
+    <input type="text" placeholder="Your name"/>
+  </div>
+  <div class="field-group">
+    <label>Email <span>*</span></label>
+    <input type="email" placeholder="your@email.com"/>
+  </div>
+  <div class="field-group">
+    <label>Age</label>
+    <input type="number" placeholder="e.g. 28" min="16" max="99"/>
+  </div>
+  <div class="field-group">
+    <label>Biological Sex (for programming purposes)</label>
+    <div class="radio-group">
+      <label><input type="radio" name="sex" value="female"/> <span>Female</span></label>
+      <label><input type="radio" name="sex" value="male"/> <span>Male</span></label>
+      <label><input type="radio" name="sex" value="prefer-not"/> <span>Prefer not to say</span></label>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Health History</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Do you have any current injuries, pain, or areas of concern? <span>*</span></label>
+    <div class="hint">Be specific — location, how long, what makes it better or worse.</div>
+    <textarea placeholder="e.g. Left knee pain for 3 months, worse going down stairs…"></textarea>
+  </div>
+  <div class="field-group">
+    <label>Any past surgeries or significant injuries?</label>
+    <textarea placeholder="e.g. ACL reconstruction 2019, C-section 2022…"></textarea>
+  </div>
+  <div class="field-group">
+    <label>Any diagnosed conditions we should know about?</label>
+    <div class="hint">Include anything that affects movement, energy, or recovery (e.g. PCOS, hypertension, scoliosis, anxiety).</div>
+    <textarea placeholder="List conditions or write 'none'"></textarea>
+  </div>
+  <div class="field-group">
+    <label>Are you currently taking any medications that affect energy or movement?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="meds" value="no"/> <span>No</span></label>
+      <label><input type="radio" name="meds" value="yes"/> <span>Yes (note below)</span></label>
+    </div>
+  </div>
+  <div class="field-group">
+    <label>If yes, please describe (optional)</label>
+    <input type="text" placeholder="e.g. Blood pressure medication, antidepressants…"/>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Movement & Lifestyle</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>How would you describe your current activity level? <span>*</span></label>
+    <div class="radio-group">
+      <label><input type="radio" name="activity" value="sedentary"/> <span>Sedentary</span></label>
+      <label><input type="radio" name="activity" value="light"/> <span>Light (walks, occasional)</span></label>
+      <label><input type="radio" name="activity" value="moderate"/> <span>Moderate (2–3x/week)</span></label>
+      <label><input type="radio" name="activity" value="active"/> <span>Active (4–5x/week)</span></label>
+      <label><input type="radio" name="activity" value="athlete"/> <span>Athletic (daily)</span></label>
+    </div>
+  </div>
+  <div class="field-group">
+    <label>Types of movement you've done before</label>
+    <div class="check-group">
+      <label><input type="checkbox"/> <span>Weightlifting</span></label>
+      <label><input type="checkbox"/> <span>Running/Cardio</span></label>
+      <label><input type="checkbox"/> <span>Yoga/Pilates</span></label>
+      <label><input type="checkbox"/> <span>Sports</span></label>
+      <label><input type="checkbox"/> <span>Physical Therapy</span></label>
+      <label><input type="checkbox"/> <span>Dance</span></label>
+      <label><input type="checkbox"/> <span>Martial Arts</span></label>
+      <label><input type="checkbox"/> <span>None yet</span></label>
+    </div>
+  </div>
+  <div class="field-group">
+    <label>Average hours of sleep per night</label>
+    <div class="radio-group">
+      <label><input type="radio" name="sleep" value="less5"/> <span>Less than 5</span></label>
+      <label><input type="radio" name="sleep" value="5-6"/> <span>5–6 hrs</span></label>
+      <label><input type="radio" name="sleep" value="7-8"/> <span>7–8 hrs</span></label>
+      <label><input type="radio" name="sleep" value="9+"/> <span>9+ hrs</span></label>
+    </div>
+  </div>
+  <div class="field-group">
+    <label>How would you describe your eating habits?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="eating" value="1"/> <span>Very inconsistent</span></label>
+      <label><input type="radio" name="eating" value="2"/> <span>Mostly processed</span></label>
+      <label><input type="radio" name="eating" value="3"/> <span>Balanced but not intentional</span></label>
+      <label><input type="radio" name="eating" value="4"/> <span>Fairly mindful</span></label>
+      <label><input type="radio" name="eating" value="5"/> <span>Very intentional</span></label>
+    </div>
+  </div>
+  <div class="field-group">
+    <label>Do you experience any of the following regularly?</label>
+    <div class="check-group">
+      <label><input type="checkbox"/> <span>Chronic fatigue</span></label>
+      <label><input type="checkbox"/> <span>High stress</span></label>
+      <label><input type="checkbox"/> <span>Digestive issues</span></label>
+      <label><input type="checkbox"/> <span>Brain fog</span></label>
+      <label><input type="checkbox"/> <span>Mood swings</span></label>
+      <label><input type="checkbox"/> <span>Joint stiffness</span></label>
+      <label><input type="checkbox"/> <span>Low motivation</span></label>
+      <label><input type="checkbox"/> <span>None of these</span></label>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Mindset & Goals</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Rate your current energy levels on a typical day <span>*</span></label>
+    <div class="scale-row">
+      <label><input type="radio" name="energy" value="1"/><span>1</span></label>
+      <label><input type="radio" name="energy" value="2"/><span>2</span></label>
+      <label><input type="radio" name="energy" value="3"/><span>3</span></label>
+      <label><input type="radio" name="energy" value="4"/><span>4</span></label>
+      <label><input type="radio" name="energy" value="5"/><span>5</span></label>
+      <label><input type="radio" name="energy" value="6"/><span>6</span></label>
+      <label><input type="radio" name="energy" value="7"/><span>7</span></label>
+      <label><input type="radio" name="energy" value="8"/><span>8</span></label>
+      <label><input type="radio" name="energy" value="9"/><span>9</span></label>
+      <label><input type="radio" name="energy" value="10"/><span>10</span></label>
+    </div>
+    <div class="scale-labels"><span>Barely functioning</span><span>Fully alive</span></div>
+  </div>
+  <div class="field-group">
+    <label>Rate your current confidence in your body <span>*</span></label>
+    <div class="scale-row">
+      <label><input type="radio" name="confidence" value="1"/><span>1</span></label>
+      <label><input type="radio" name="confidence" value="2"/><span>2</span></label>
+      <label><input type="radio" name="confidence" value="3"/><span>3</span></label>
+      <label><input type="radio" name="confidence" value="4"/><span>4</span></label>
+      <label><input type="radio" name="confidence" value="5"/><span>5</span></label>
+      <label><input type="radio" name="confidence" value="6"/><span>6</span></label>
+      <label><input type="radio" name="confidence" value="7"/><span>7</span></label>
+      <label><input type="radio" name="confidence" value="8"/><span>8</span></label>
+      <label><input type="radio" name="confidence" value="9"/><span>9</span></label>
+      <label><input type="radio" name="confidence" value="10"/><span>10</span></label>
+    </div>
+    <div class="scale-labels"><span>Disconnected</span><span>Fully in tune</span></div>
+  </div>
+  <div class="field-group">
+    <label>What does your comeback look like? <span>*</span></label>
+    <div class="hint">Don't filter it. What do you actually want to feel, do, or become?</div>
+    <textarea placeholder="Paint the picture — physical, emotional, everyday life…"></textarea>
+  </div>
+  <div class="field-group">
+    <label>What has gotten in the way before?</label>
+    <textarea placeholder="e.g. Consistency, motivation, not knowing where to start, life circumstances…"></textarea>
+  </div>
+  <div class="field-group">
+    <label>What does success look like at the end of these 4 weeks?</label>
+    <textarea placeholder="Be specific — what will you feel, be able to do, or have built?"></textarea>
+  </div>
+  <div class="field-group">
+    <label>Anything else you want your coach to know?</label>
+    <textarea placeholder="Fears, hopes, non-negotiables, context that matters…"></textarea>
+  </div>
+
+  <button class="btn" onclick="showTab('movement')">Next: Movement Screen →</button>
+</div>
+
+<!-- ========== MOVEMENT SCREEN ========== -->
+<div class="section" id="movement">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Movement Screen</div>
+  <div class="section-intro">These 6 baseline tests give your coach a clear picture of how your body currently moves. No equipment needed. Go slowly — this is assessment, not performance.</div>
+
+  <div class="note-box">⚠️ <strong>Before you start:</strong> Skip or modify any test if it causes sharp pain. Mild discomfort or stiffness is okay to note. Never push through pain.</div>
+
+  <div class="card">
+    <div class="badge">Test 01</div>
+    <div class="card-title">Overhead Squat</div>
+    <div class="card-sub">Assesses ankle mobility, hip mobility, thoracic spine extension, and overall movement patterning.</div>
+    <ul>
+      <li>Stand feet shoulder-width apart, toes slightly turned out</li>
+      <li>Raise both arms overhead, palms facing forward</li>
+      <li>Slowly squat as low as you comfortably can — aim for thighs parallel or below</li>
+      <li>Hold 2 seconds, return. Repeat 3x</li>
+    </ul>
+    <div class="note-box" style="margin-top:12px;"><strong>Coach notes:</strong> Heels rise (ankle mobility), arms fall forward (thoracic tightness), knees cave (hip/glute weakness), forward trunk lean (hip flexor tightness).</div>
+    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+      <label>Observation notes</label>
+      <textarea placeholder="e.g. Heels slightly elevated, arms drifted forward…"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Test 02</div>
+    <div class="card-title">Single-Leg Balance</div>
+    <div class="card-sub">Assesses ankle stability, proprioception, and hip/core control.</div>
+    <ul>
+      <li>Stand on one foot, hands on hips</li>
+      <li>Lift opposite knee to hip height</li>
+      <li>Hold as long as possible — max 30 seconds each side</li>
+    </ul>
+    <div class="note-box" style="margin-top:12px;"><strong>Scoring:</strong> 30s = excellent · 15–29s = good · 5–14s = fair · under 5s = limited. Note side-to-side asymmetry.</div>
+    <div class="field-group" style="margin-top:12px;">
+      <label>Left side (seconds)</label>
+      <input type="number" placeholder="e.g. 22" min="0" max="30"/>
+    </div>
+    <div class="field-group" style="margin-bottom:0;">
+      <label>Right side (seconds)</label>
+      <input type="number" placeholder="e.g. 18" min="0" max="30"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Test 03</div>
+    <div class="card-title">Toe Touch / Forward Fold</div>
+    <div class="card-sub">Assesses posterior chain flexibility — hamstrings, calves, and lumbar fascia.</div>
+    <ul>
+      <li>Stand feet together, legs straight</li>
+      <li>Slowly bend forward and reach toward the floor</li>
+      <li>Hold 3 seconds at end range — no bouncing</li>
+    </ul>
+    <div class="field-group" style="margin-top:12px;">
+      <label>How far did the client reach?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="toetouch" value="floor"/> <span>Palms flat on floor</span></label>
+        <label><input type="radio" name="toetouch" value="toes"/> <span>Fingertips to toes</span></label>
+        <label><input type="radio" name="toetouch" value="mid"/> <span>Mid-shin</span></label>
+        <label><input type="radio" name="toetouch" value="knee"/> <span>Knee level</span></label>
+        <label><input type="radio" name="toetouch" value="above"/> <span>Above knees</span></label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-bottom:0;">
+      <label>Notes</label>
+      <input type="text" placeholder="e.g. Pulls in left hamstring, mild lower back tightness…"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Test 04</div>
+    <div class="card-title">Push-Up Hold (Plank)</div>
+    <div class="card-sub">Assesses core stability, shoulder girdle endurance, and anterior chain control.</div>
+    <ul>
+      <li>High plank position — wrists under shoulders, body in straight line</li>
+      <li>Hold as long as possible with good form</li>
+      <li>Modification: drop to knees if needed</li>
+    </ul>
+    <div class="field-group" style="margin-top:12px;">
+      <label>Hold time (seconds)</label>
+      <input type="number" placeholder="e.g. 45" min="0"/>
+    </div>
+    <div class="field-group" style="margin-bottom:0;">
+      <label>Notes</label>
+      <input type="text" placeholder="e.g. Hips dropped at 30s, used knee modification…"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Test 05</div>
+    <div class="card-title">Hip Hinge Pattern</div>
+    <div class="card-sub">Assesses posterior chain activation, lumbar control, and hip mobility.</div>
+    <ul>
+      <li>Stand feet hip-width, hands on thighs</li>
+      <li>Push hips back (not down) while sliding hands down legs</li>
+      <li>Keep chest tall, slight knee bend, back flat</li>
+      <li>Lower until hamstring tension, then drive hips forward. Repeat 5x</li>
+    </ul>
+    <div class="note-box" style="margin-top:12px;"><strong>Coach notes:</strong> Round back = lumbar instability. Squatting instead of hinging = poor pattern. Knees caving = hip weakness.</div>
+    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+      <label>Observations</label>
+      <textarea placeholder="e.g. Rounds lower back at mid-range, good depth…"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Test 06</div>
+    <div class="card-title">Shoulder Mobility Screen</div>
+    <div class="card-sub">Assesses shoulder internal/external rotation and thoracic mobility.</div>
+    <ul>
+      <li><strong>Test A:</strong> Reach one hand over shoulder, other up the back. Note gap. Switch sides.</li>
+      <li><strong>Test B:</strong> Wall angel — back flat against wall, arms in field goal, slowly raise overhead keeping contact.</li>
+    </ul>
+    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+      <label>Observations</label>
+      <textarea placeholder="e.g. Left shoulder restricted on Test A, lower back arched on wall angel…"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Screen Summary</div><div class="divider-line"></div></div>
+
+  <table class="score-table">
+    <thead>
+      <tr><th>Test</th><th>Status</th><th>Priority</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Overhead Squat</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+      <tr>
+        <td>Single-Leg Balance</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+      <tr>
+        <td>Toe Touch</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+      <tr>
+        <td>Plank Hold</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+      <tr>
+        <td>Hip Hinge</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+      <tr>
+        <td>Shoulder Mobility</td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>✅ Functional</option><option>⚠️ Compensated</option><option>❌ Limited</option></select></td>
+        <td><select style="width:auto; padding:4px 8px; font-size:0.8rem;"><option>Select…</option><option>Low</option><option>Medium</option><option>High</option></select></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="field-group" style="margin-top:20px;">
+    <label>Overall notes / program implications</label>
+    <textarea placeholder="e.g. Focus on hip mobility and ankle dorsiflexion in Week 1–2…"></textarea>
+  </div>
+
+  <button class="btn" onclick="showTab('somatotype')">Next: Body Type →</button>
+</div>
+
+<!-- ========== SOMATOTYPE ========== -->
+<div class="section" id="somatotype">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Body Type Assessment</div>
+  <div class="section-intro">Somatotype and body shape are tools for programming — not boxes to live in. Understanding your client's natural tendencies helps personalize recovery, training volume, and nutrition guidance.</div>
+
+  <div class="note-box"><strong>Coach note:</strong> Most people are a blend of two somatotypes. Use this as a starting framework, not a fixed label.</div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Somatotype</div><div class="divider-line"></div></div>
+
+  <div class="soma-grid">
+    <div class="soma-card" onclick="selectSoma('ecto')">
+      <div class="soma-icon">🌿</div>
+      <div class="soma-name">Ectomorph</div>
+      <div class="soma-desc">Lean, long limbs, difficulty gaining mass</div>
+    </div>
+    <div class="soma-card" onclick="selectSoma('meso')">
+      <div class="soma-icon">⚡</div>
+      <div class="soma-name">Mesomorph</div>
+      <div class="soma-desc">Athletic build, responds quickly to training</div>
+    </div>
+    <div class="soma-card" onclick="selectSoma('endo')">
+      <div class="soma-icon">🌊</div>
+      <div class="soma-name">Endomorph</div>
+      <div class="soma-desc">Rounder frame, gains mass easily, slower metabolism</div>
+    </div>
+    <div class="soma-card" onclick="selectSoma('blend')">
+      <div class="soma-icon">🔀</div>
+      <div class="soma-name">Blend</div>
+      <div class="soma-desc">Two-type mix (e.g. ecto-meso or endo-meso)</div>
+    </div>
+  </div>
+
+  <div class="soma-detail" id="soma-ecto">
+    <h4>🌿 Ectomorph Programming Notes</h4>
+    <p><strong>Characteristics:</strong> Long limbs, narrow frame, fast metabolism, difficulty adding muscle or fat. Often hypermobile with joint laxity.</p>
+    <p><strong>Recovery:</strong> May recover quickly but prone to overuse injuries and fatigue if undertreated.</p>
+    <p><strong>Training:</strong> Lower volume, higher intensity, sufficient rest. Build foundational strength before adding volume.</p>
+    <p><strong>Nutrition:</strong> Needs caloric surplus. Meal timing and protein distribution matter more here.</p>
+    <div class="tags"><span class="tag">Strength Focus</span><span class="tag">Joint Stability</span><span class="tag">Adequate Recovery</span><span class="tag">Caloric Surplus</span></div>
+  </div>
+
+  <div class="soma-detail" id="soma-meso">
+    <h4>⚡ Mesomorph Programming Notes</h4>
+    <p><strong>Characteristics:</strong> Naturally athletic, responds well to both strength and cardio, balanced fat and muscle distribution.</p>
+    <p><strong>Recovery:</strong> Generally good. Risk of overtraining because progress comes easily.</p>
+    <p><strong>Training:</strong> Can handle higher volume and frequency. Versatile — combine strength, mobility, and conditioning.</p>
+    <p><strong>Nutrition:</strong> Flexible — can gain or cut with relative ease. Focus on performance nutrition and consistency.</p>
+    <div class="tags"><span class="tag">Versatile Training</span><span class="tag">Monitor Overtraining</span><span class="tag">Balanced Nutrition</span><span class="tag">Progressive Overload</span></div>
+  </div>
+
+  <div class="soma-detail" id="soma-endo">
+    <h4>🌊 Endomorph Programming Notes</h4>
+    <p><strong>Characteristics:</strong> Broader frame, higher fat-to-muscle ratio, slower metabolism, gains mass easily.</p>
+    <p><strong>Recovery:</strong> May need longer recovery windows. Cardiovascular conditioning is a priority alongside resistance work.</p>
+    <p><strong>Training:</strong> Higher frequency, moderate to high cardio, circuit-style works well.</p>
+    <p><strong>Nutrition:</strong> Carbohydrate sensitivity is common. Timing and quality of carbs matters. Anti-inflammatory foods support recovery.</p>
+    <div class="tags"><span class="tag">Cardio Integration</span><span class="tag">Carb Timing</span><span class="tag">Longer Recovery</span><span class="tag">Anti-inflammatory Diet</span></div>
+  </div>
+
+  <div class="soma-detail" id="soma-blend">
+    <h4>🔀 Blend Type Programming Notes</h4>
+    <p><strong>Characteristics:</strong> Most people fall here. Common blends: ecto-meso (lean + athletic), endo-meso (strong + stocky).</p>
+    <p><strong>Approach:</strong> Identify the dominant type and weight programming accordingly. Document what the client responds to and adjust over weeks.</p>
+    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+      <label>Describe the blend</label>
+      <input type="text" placeholder="e.g. Endo-meso — strong lower body, carries weight in midsection"/>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Body Shape</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Client's primary body shape</label>
+    <div class="hint">Body shape is about fat distribution and skeletal structure — separate from somatotype.</div>
+    <div class="radio-group" style="flex-direction:column;">
+      <label><input type="radio" name="shape" value="hourglass"/> <span>🔶 Hourglass — balanced shoulders and hips, defined waist</span></label>
+      <label><input type="radio" name="shape" value="pear"/> <span>🍐 Pear / Triangle — narrower shoulders, wider hips and thighs</span></label>
+      <label><input type="radio" name="shape" value="apple"/> <span>🍎 Apple / Round — carries weight in the midsection, narrower lower body</span></label>
+      <label><input type="radio" name="shape" value="rectangle"/> <span>▬ Rectangle — similar measurements throughout, less defined waist</span></label>
+      <label><input type="radio" name="shape" value="inverted"/> <span>🔺 Inverted Triangle — broader shoulders, narrower hips</span></label>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label>Body shape programming notes</label>
+    <textarea placeholder="e.g. Pear shape with endo tendencies — focus on upper body development to balance frame…"></textarea>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Baseline Measurements (optional)</div><div class="divider-line"></div></div>
+
+  <div class="note-box">These are baseline reference points — not performance benchmarks. Skip any the client is not comfortable with.</div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="field-group"><label>Height</label><input type="text" placeholder="e.g. 5'6""/></div>
+    <div class="field-group"><label>Weight (lbs/kg)</label><input type="text" placeholder="e.g. 165 lbs"/></div>
+    <div class="field-group"><label>Waist (inches)</label><input type="number" placeholder="e.g. 32"/></div>
+    <div class="field-group"><label>Hips (inches)</label><input type="number" placeholder="e.g. 40"/></div>
+  </div>
+
+  <div class="field-group">
+    <label>Any additional physical observations or notes</label>
+    <textarea placeholder="Posture, visible asymmetries, muscle imbalances, scars, swelling…"></textarea>
+  </div>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+    <button class="btn" onclick="showTab('wellness')">Next: Wellness →</button>
+    <button class="btn btn-outline" onclick="showTab('intake')">← Back to Start</button>
+  </div>
+</div>
+
+<!-- ========== WELLNESS ========== -->
+<div class="section" id="wellness">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">Wellness & Mindfulness</div>
+  <div class="section-intro">Healing isn't just physical. This section helps your coach understand the full weight you're carrying — so the program meets you where you actually are, not where you think you should be.</div>
+
+  <div class="note-box">There are no right answers here. You don't have to have it together. This is a safe space to be honest about what's really going on.</div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Emotional Wellbeing</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>How would you describe your current mental and emotional state?</label>
+    <div class="hint">Not looking for a diagnosis — just how you actually feel day to day.</div>
+    <div class="radio-group" style="flex-direction:column;">
+      <label><input type="radio" name="mental" value="1"/> <span>Struggling — most days feel heavy</span></label>
+      <label><input type="radio" name="mental" value="2"/> <span>Up and down — good days and hard days</span></label>
+      <label><input type="radio" name="mental" value="3"/> <span>Neutral — going through the motions</span></label>
+      <label><input type="radio" name="mental" value="4"/> <span>Mostly okay — building momentum</span></label>
+      <label><input type="radio" name="mental" value="5"/> <span>Grounded — ready to pour into this</span></label>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label>Has your physical health journey affected your mental health or sense of self?</label>
+    <div class="hint">This is especially common after injury, surgery, illness, or a long period of being unable to move the way you used to.</div>
+    <textarea placeholder="e.g. I lost a lot of confidence after my surgery. I don't feel like myself anymore. I've been grieving the body I had before…"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label>Do you currently have any mental health support in place?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="mhsupport" value="yes"/> <span>Yes</span></label>
+      <label><input type="radio" name="mhsupport" value="no"/> <span>Not currently</span></label>
+      <label><input type="radio" name="mhsupport" value="looking"/> <span>Looking into it</span></label>
+      <label><input type="radio" name="mhsupport" value="prefer-not"/> <span>Prefer not to say</span></label>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Stress & Recovery</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Rate your current stress level on a typical day</label>
+    <div class="scale-row">
+      <label><input type="radio" name="stress" value="1"/><span>1</span></label>
+      <label><input type="radio" name="stress" value="2"/><span>2</span></label>
+      <label><input type="radio" name="stress" value="3"/><span>3</span></label>
+      <label><input type="radio" name="stress" value="4"/><span>4</span></label>
+      <label><input type="radio" name="stress" value="5"/><span>5</span></label>
+      <label><input type="radio" name="stress" value="6"/><span>6</span></label>
+      <label><input type="radio" name="stress" value="7"/><span>7</span></label>
+      <label><input type="radio" name="stress" value="8"/><span>8</span></label>
+      <label><input type="radio" name="stress" value="9"/><span>9</span></label>
+      <label><input type="radio" name="stress" value="10"/><span>10</span></label>
+    </div>
+    <div class="scale-labels"><span>Very calm</span><span>Overwhelmed</span></div>
+  </div>
+
+  <div class="field-group">
+    <label>What are your main sources of stress right now?</label>
+    <div class="check-group">
+      <label><input type="checkbox"/> <span>Work / career</span></label>
+      <label><input type="checkbox"/> <span>Finances</span></label>
+      <label><input type="checkbox"/> <span>Relationships</span></label>
+      <label><input type="checkbox"/> <span>Caregiving responsibilities</span></label>
+      <label><input type="checkbox"/> <span>My health or recovery</span></label>
+      <label><input type="checkbox"/> <span>Grief or loss</span></label>
+      <label><input type="checkbox"/> <span>My body image</span></label>
+      <label><input type="checkbox"/> <span>Life transitions</span></label>
+      <label><input type="checkbox"/> <span>Prefer not to share</span></label>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label>How do you currently cope when things get hard?</label>
+    <div class="hint">No judgment — this helps your coach understand what tools you already have and where there might be gaps.</div>
+    <textarea placeholder="e.g. I shut down and isolate. I eat. I pray. I call my sister. I don't really have a way of coping right now…"></textarea>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Mindfulness & Rest</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>Do you have any current mindfulness or rest practices?</label>
+    <div class="check-group">
+      <label><input type="checkbox"/> <span>Meditation</span></label>
+      <label><input type="checkbox"/> <span>Prayer</span></label>
+      <label><input type="checkbox"/> <span>Journaling</span></label>
+      <label><input type="checkbox"/> <span>Breathwork</span></label>
+      <label><input type="checkbox"/> <span>Walking / nature</span></label>
+      <label><input type="checkbox"/> <span>Creative outlet</span></label>
+      <label><input type="checkbox"/> <span>Rest / doing nothing intentionally</span></label>
+      <label><input type="checkbox"/> <span>None right now</span></label>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label>How do you feel about rest and recovery — not just physically, but in general?</label>
+    <div class="radio-group" style="flex-direction:column;">
+      <label><input type="radio" name="rest" value="1"/> <span>Rest feels like laziness — I struggle to allow it</span></label>
+      <label><input type="radio" name="rest" value="2"/> <span>I know I need it but I don't prioritize it</span></label>
+      <label><input type="radio" name="rest" value="3"/> <span>I rest when I have to, not by choice</span></label>
+      <label><input type="radio" name="rest" value="4"/> <span>I'm learning to honor rest as part of the process</span></label>
+      <label><input type="radio" name="rest" value="5"/> <span>Rest is already a non-negotiable for me</span></label>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Your Relationship With Your Body</div><div class="divider-line"></div></div>
+
+  <div class="field-group">
+    <label>How would you describe your relationship with your body right now?</label>
+    <div class="hint">Take your time with this one.</div>
+    <textarea placeholder="e.g. I feel betrayed by it. I'm learning to be patient with it. I don't recognize it anymore. I'm grateful it's still here…"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label>Is there anything about your body or your journey that you've never said out loud but want your coach to know?</label>
+    <div class="hint">You don't have to share anything you're not ready for. But if something's been sitting with you, this is the space.</div>
+    <textarea placeholder="This stays between you and your coach."></textarea>
+  </div>
+
+  <div class="note-box" style="margin-top:24px;">
+    <strong>A note from your coach:</strong> Whatever you shared here took courage. Your physical comeback and your inner world are not separate — we work on both. You showed up. That's already the first step.
+  </div>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+    <button class="btn" onclick="window.print()">🖨 Print / Save PDF</button>
+    <button class="btn btn-outline" onclick="showTab('intake')">← Back to Start</button>
+  </div>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = ['intake','movement','somatotype','wellness'];
+    document.querySelectorAll('.tab-btn')[tabs.indexOf(id)].classList.add('active');
+    window.scrollTo({top: 0, behavior:'smooth'});
+  }
+
+  function selectSoma(type) {
+    document.querySelectorAll('.soma-card').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.soma-detail').forEach(d => d.classList.remove('visible'));
+    event.currentTarget.classList.add('selected');
+    document.getElementById('soma-' + type).classList.add('visible');
+  }
+</script>
+</body>
+</html>
